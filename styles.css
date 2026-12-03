@@ -11,6 +11,6 @@ body {
     
 }
 
-.container div {
-    
+.container #player {
+    width: 50%;
 }

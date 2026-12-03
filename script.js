@@ -7,10 +7,12 @@ const gameBoard = (() => {
     const generateBoard = () => {
         
         const container = document.querySelector(".container");
+        
 
         while(container.firstChild) {
             container.removeChild(container.firstChild);
         }
+
         for( let i = 0; i < 9; i++) {
             let newDiv = document.createElement('div');
             newDiv.setAttribute('id', i+1);
@@ -39,17 +41,37 @@ const gameBoard = (() => {
     return {generateBoard, xOrStatus};
 })();
 
-const createPlayer = ((name, xOrStatus) => {
-    name = name;
+const createPlayer = (name, xOrO) => {
+    return {name, xOrO};
     
+}
+
+
+const form = document.getElementById('playerForm');
+
+form.addEventListener('submit', function(event) {
+    event.preventDefault();
+
+    const player1Value = document.getElementById('player1').value;
+    const player2Value = document.getElementById('player2').value;
+    const player1 = createPlayer(player1Value, 'X');
+    const player2 = createPlayer(player2Value, 'O');
+    playGame(player1, player2);
 })
 
-
-let playGameBtn = document.querySelector('#playGameBtn');
-
-playGameBtn.addEventListener('click', playGame);
-
-function playGame() {
+function playGame(player1, player2) {
     gameBoard.generateBoard();
+    const container = document.querySelector(".container");
+    const player1Head = document.createElement('h1');
+    const player2Head = document.createElement('h1');
+    // const player1 = player1;
+    // const player2 = player2;
+    player1Head.textContent = `Player1: ${player1.name}`;
+    player2Head.textContent = `Player2: ${player2.name}`;
+    player1Head.setAttribute('id', 'player');
+    player2Head.setAttribute('id', 'player');
+    container.appendChild(player1Head);
+    container.appendChild(player2Head);
+
     
 }

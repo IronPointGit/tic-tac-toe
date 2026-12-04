@@ -1,5 +1,6 @@
 let player1 = "";
 let player2 = "";
+
 //get player name data from form
 const form = document.getElementById('playerForm');
 
@@ -121,15 +122,21 @@ const gameBoard = (() => {
                     container.removeChild(container.firstChild);                    
                 }
                  let newDiv = document.createElement('div');
+                 newDiv.setAttribute('class', 'winner')
+                 let newBtn = document.createElement('button')
+                 newBtn.addEventListener('click', () => {
+                    window.location.reload();
+                 });
+                 newBtn.textContent = "Play Again";
                     if(winningTiles[0] === "X") {
                         newDiv.textContent = `Congratulations! ${player1.name} You win!`
-                        console.log(newDiv);
                         container.appendChild(newDiv);
+                        newDiv.appendChild(newBtn);
                     }
                     else {
                         newDiv.textContent = `Congratulations! ${player2.name} You win!`
-                        console.log(newDiv);
                         container.appendChild(newDiv)
+                        newDiv.appendChild(newBtn);
                     }
                     
                 };
